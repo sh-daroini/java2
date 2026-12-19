@@ -9,6 +9,10 @@ public class Main {
         Friend friend2 = new Friend("Wawi");
         Friend friend3 = new Friend("hali");
 
+        System.out.println(friend1.name);
+        System.out.println(friend2.name);
+        System.out.println(friend3.name);
+
         Friend.showNumOfFriends();
     }
 }
