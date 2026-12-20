@@ -18,5 +18,6 @@ public class Main {
         cow.eat();
         plant.Photosynthesis();
         System.out.println(plant.isAlive);
+        
     }
 }
