@@ -18,12 +18,16 @@ public class Main {
     String filePath = "projects\\musicsPlayer\\blue-in.wav";
 
     File file = new File(filePath);
-    try (AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
+    try (
+        AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
         Scanner scan = new Scanner(System.in)) {
-      Clip clip = AudioSystem.getClip(); // A clip is like a music or sound player. It allows you to load audio
-                                         // file And then play, pause, stop, or reset the audio. It gives u some
-                                         // control
+          
+      Clip clip = AudioSystem.getClip();
       clip.open(audioStream);
+
+      // A clip is like a music or sound player. It allows you to load audio
+      // file And then play, pause, stop, or reset the audio. It gives u some
+      // control
 
       String response = "";
       while (!response.equals("Q")) {
@@ -34,7 +38,7 @@ public class Main {
         System.out.print("Enter your choice: ");
         response = scan.next().toUpperCase();
 
-        switch(response) {
+        switch (response) {
           case "P" -> clip.start();
           case "S" -> clip.stop();
           case "R" -> clip.setMicrosecondPosition(0);
